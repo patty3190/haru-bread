@@ -48,6 +48,7 @@ main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
 .tip{position:absolute;bottom:calc(100% + 4px);background:var(--ink);color:#fff;border-radius:8px;padding:6px 11px;font-size:13px;white-space:nowrap;pointer-events:none;transform:translateX(-50%);z-index:3}
 @keyframes grow{from{transform:scaleY(0)}}@keyframes growx{from{transform:scaleX(0)}}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .view{animation:in .35s both}
+.xl span:nth-child(even){visibility:hidden}
 .hb{margin-bottom:18px}.hb div{display:flex;justify-content:space-between;gap:8px}.hb div span{color:var(--muted)}
 .hb i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--green2);margin-top:6px;transform-origin:left;animation:growx .7s both}
 details{margin-top:12px;font-size:14px;color:var(--muted)}summary{cursor:pointer;padding:6px 0}
