@@ -88,7 +88,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,245,234,.92);backdro
 .award-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .award-grid img{aspect-ratio:4/3.1;object-fit:cover;width:100%}
 .award-list{list-style:none;margin-top:24px;display:grid;gap:14px}
-.award-list li{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.award-list li{display:flex;gap:14px;border-radius:14px}
 .award-list .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;font-size:20px}
 .award-list b{color:var(--green)}
 .award-list p{color:var(--muted);font-size:14px}
@@ -229,6 +229,27 @@ html{scroll-padding-top:76px}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes steam{0%{opacity:0;transform:translateY(20%) scaleX(.7)}35%{opacity:.8}100%{opacity:0;transform:translate(8px,-60%) scaleX(1.7)}}
 @keyframes bump{40%{transform:scale(1.45)}}
+/* ---- 燙金牌子：深綠底、金箔邊框與字、定時掃過的反光 ---- */
+:root{--foil:linear-gradient(110deg,#b98527 0%,#f0cf7c 16%,#fff6d2 27%,#d9a83f 40%,#a87420 54%,#f3d68a 70%,#fffae6 80%,#c9952f 100%)}
+.plaque{position:relative;overflow:hidden;border:2px solid transparent;background:linear-gradient(145deg,#264d3b,#142d22) padding-box,var(--foil) border-box;color:#f1e6c8;box-shadow:0 10px 26px rgba(60,42,8,.28),inset 0 0 0 3px rgba(20,45,34,.9),inset 0 0 0 4px rgba(240,207,124,.35)}
+.plaque::after,.foil-tag::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,248,215,.5) 50%,transparent);transform:translateX(-120%) skewX(-14deg);pointer-events:none}
+.foil{color:#f0cf7c}
+@supports((-webkit-background-clip:text) or (background-clip:text)){.foil{background:linear-gradient(110deg,#dba943,#f5da90 18%,#fffbe9 30%,#e8bd5c 44%,#d29c38 56%,#f7df9d 72%,#fffbe9 82%,#e0b04c) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+.hero-badge.plaque{position:absolute}
+.award-pill.plaque{padding:8px 18px}
+.award-list .plaque{padding:18px 20px}
+.award-list .plaque b{font-family:"Noto Serif TC",serif;font-size:17.5px;font-weight:900}
+.award-list .plaque p{color:#d8ccab}
+.award-list .plaque .ic{background:var(--foil);box-shadow:inset 0 0 0 2px rgba(255,250,230,.55),0 3px 8px rgba(0,0,0,.35)}
+.foil-tag{overflow:hidden;background:var(--foil);color:#43300a;box-shadow:0 3px 10px rgba(80,55,8,.35),inset 0 0 0 1px rgba(255,250,230,.6)}
+@media(prefers-reduced-motion:no-preference){
+.foil{animation:foil 7s ease-in-out infinite alternate}
+.plaque::after,.foil-tag::after{animation:glint 5s var(--d,0s) ease-in-out infinite}
+.award-list li:nth-child(2){--d:.5s}.award-list li:nth-child(3){--d:1s}
+.hero-badge{--d:1.6s}.foil-tag{--d:.8s}
+}
+@keyframes foil{to{background-position:100% 0}}
+@keyframes glint{0%,55%{transform:translateX(-120%) skewX(-14deg)}85%,100%{transform:translateX(330%) skewX(-14deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -252,7 +273,7 @@ html{scroll-padding-top:76px}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="award-pill">🏆 梅子鳳梨酥榮獲 2026 臺灣百大糕餅伴手禮優質獎</span>
+        <span class="award-pill plaque">🏆 <span class="foil">梅子鳳梨酥榮獲 2026 臺灣百大糕餅伴手禮優質獎</span></span>
         <h1>春天的鳳梨酥，<br>是傳遞<em>心意</em>的橋梁</h1>
         <p class="hero-sub">台中伴手禮品牌「春の麥方」，選用台灣小農金鑽鳳梨，做出不吃會後悔的鳳梨酥。台中市十大伴手禮好禮標章品牌，送禮、自用都體面。</p>
         <div class="hero-cta">
@@ -268,7 +289,7 @@ html{scroll-padding-top:76px}
       <div class="hero-img">
         <img src="assets/plum.jpg" alt="金黃酥皮的鳳梨酥切開露出鳳梨內餡，配一杯熱茶" fetchpriority="high">
         <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="hero-badge"><b>台中十大伴手禮</b><span>好禮標章品牌・鳳梨酥伴手禮首選</span></div>
+        <div class="hero-badge plaque"><b class="foil">台中十大伴手禮</b><span>好禮標章品牌・鳳梨酥伴手禮首選</span></div>
       </div>
     </div>
   </section>
@@ -292,9 +313,9 @@ html{scroll-padding-top:76px}
         <span class="kicker">得獎榮耀</span>
         <h2>第一次報名，就拿下優質獎</h2>
         <ul class="award-list">
-          <li><span class="ic">🏆</span><div><b>2026 臺灣百大糕餅伴手禮優質獎</b><p>招牌「梅子鳳梨酥」首次報名即獲獎，是春の麥方最具代表性的作品。</p></div></li>
-          <li><span class="ic">🥇</span><div><b>台中市十大伴手禮好禮標章品牌</b><p>深耕台中、以在地小農金鑽鳳梨入餡，成為台中伴手禮的代表之一。</p></div></li>
-          <li><span class="ic">🎨</span><div><b>金獎藝術家陳炳臣聯名禮盒</b><p>與金獎藝術家陳炳臣聯名推出禮盒，把台灣風景與美味一起送到對方手上。</p></div></li>
+          <li class="plaque"><span class="ic">🏆</span><div><b class="foil">2026 臺灣百大糕餅伴手禮優質獎</b><p>招牌「梅子鳳梨酥」首次報名即獲獎，是春の麥方最具代表性的作品。</p></div></li>
+          <li class="plaque"><span class="ic">🥇</span><div><b class="foil">台中市十大伴手禮好禮標章品牌</b><p>深耕台中、以在地小農金鑽鳳梨入餡，成為台中伴手禮的代表之一。</p></div></li>
+          <li class="plaque"><span class="ic">🎨</span><div><b class="foil">金獎藝術家陳炳臣聯名禮盒</b><p>與金獎藝術家陳炳臣聯名推出禮盒，把台灣風景與美味一起送到對方手上。</p></div></li>
         </ul>
       </div>
     </div>
@@ -434,7 +455,7 @@ html{scroll-padding-top:76px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="shared.js"></script>
+<script src="shared.js?v=2"></script>
 <script>
 var PRODUCTS=HARU.products().filter(function(p){return p.on;});
 var FREE_SHIP=HARU.settings().freeShip;
