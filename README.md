@@ -1,8 +1,9 @@
 # 春の麥方 官網 Demo
 
-- `index.html`：官網（商品、購物車試算、企業詢價、常見問題）
-- `admin.html`：後台示意（總覽、訂單、詢價、商品、設定）
-- `shared.js`：兩頁共用的商品資料與儲存功能
+- `index.html`、`site.css`、`site.js`：官網（商品、禮盒、購物車與示範結帳、企業詢價）
+- `admin.html`、`admin.js`：後台示意（訂單、企業詢價、商品與庫存、禮盒、最新消息、顧客、報表、設定、備份）
+- `shared.js`：兩頁共用的商品、設定與儲存功能
+- `vendor/xlsx.full.min.js`：SheetJS 0.18.5（Apache-2.0），只在後台備份與還原時載入
 
 純靜態網站，不需建置，直接用 GitHub Pages 發布即可。
 

@@ -48,7 +48,7 @@ main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
 .tip{position:absolute;bottom:calc(100% + 4px);background:var(--ink);color:#fff;border-radius:8px;padding:6px 11px;font-size:13px;white-space:nowrap;pointer-events:none;transform:translateX(-50%);z-index:3}
 @keyframes grow{from{transform:scaleY(0)}}@keyframes growx{from{transform:scaleX(0)}}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .view{animation:in .35s both}
-.xl span:nth-child(even){visibility:hidden}
+
 .hb{margin-bottom:18px}.hb div{display:flex;justify-content:space-between;gap:8px}.hb div span{color:var(--muted)}
 .hb i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--green2);margin-top:6px;transform-origin:left;animation:growx .7s both}
 details{margin-top:12px;font-size:14px;color:var(--muted)}summary{cursor:pointer;padding:6px 0}
@@ -88,168 +88,73 @@ main{padding-top:20px}}
 @media(max-width:640px){
 .cards{grid-template-columns:1fr}.kpis .num{font-size:23px}.kpis .panel{padding:15px}
 .stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{border:0;padding:0}.stack td.wide{grid-column:1/-1}
-.xl span:not(:nth-child(4n+1)){visibility:hidden}}
+}
+.app{grid-template-columns:232px minmax(0,1fr)}
+main{max-width:1500px}
+.muted{color:var(--muted)}.sm{font-size:13.5px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 20px;border:1.5px solid var(--green)}
+.btn.alt{background:var(--card);color:var(--green);border-color:#c9b98f}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);color:#2b1d04}
+.btn.danger{background:#fff;color:#8f2f21;border-color:#dcaaa1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label.btn{display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.kpis .panel{padding:15px 18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:16px;align-items:start}
+.detail{position:sticky;top:16px;display:grid;gap:13px}
+.detail hr,.panel hr{border:0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tot{font-size:18px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;font-size:13px;font-weight:700;padding:1px 10px;white-space:nowrap}
+.c-web{background:#f0dfba;color:#6d4a0d}.c-line{background:#ddf3e5;color:#0e5a2b}.c-myship{background:#e3ecf6;color:#1f4572}.c-other{background:#ece8e1;color:#5b5344}
+.t-unpaid{background:#fbe5e0;color:#8f2f21}.t-paid{background:#fdeec9;color:#6b4a00}.t-shipped{background:#e2edf7;color:#1f4f7a}.t-done{background:#e2f0e7;color:#22593d}.t-cancelled{background:#e9e5dc;color:#5b5344}
+.lk{border:0;background:none;color:#7f560f;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;text-align:left}
+tr.sel td{background:#fbf1da}
+.list td,.list th{white-space:nowrap;padding:9px 7px}
+.list td:first-child,.list th:first-child{padding-left:4px}
+select.in{border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:44px;padding:9px 12px;font-size:16px;width:100%}
+.tools select.in{width:auto}
+label select.in{margin-top:6px;font-weight:400}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;align-items:end}
+.sec{margin-bottom:18px;display:grid;gap:14px}
+.sec h2{font-size:19px}
+.sw+.sw{border-top:1px solid var(--line);padding-top:14px}
+.sw>span{padding-right:14px}.sw small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}.sw input{flex:none}
+.edit th{white-space:nowrap}.edit td .btn{white-space:nowrap;padding:8px 15px}.th{flex:none}.edit td{padding:8px 6px}.edit input:not([type=checkbox]){padding:7px 9px;border-radius:8px}
+input[type=checkbox]:not(.sw input),input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--green2);flex:none}
+input[type=file]{display:none}
+.th{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--paper2);display:block}
+.gift{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px}.gift>div{display:grid;gap:12px;align-content:start}
+.gift .pic{aspect-ratio:1;border-radius:12px;background:var(--paper2);display:grid;place-items:center;overflow:hidden;color:var(--muted)}.gift .pic img{width:100%;height:100%;object-fit:cover}
+iframe{width:100%;border:1px solid var(--line);border-radius:12px;display:block;background:var(--paper)}
+.soon{background:var(--paper2);color:#6d4a0d;border-radius:99px;font:700 13px "Noto Sans TC",sans-serif;padding:3px 11px;margin-left:8px;white-space:nowrap}
+.warn{background:#fdeec9;color:#6b4a00;border-radius:10px;padding:10px 14px}
+.err{background:#fbe5e0;color:#8f2f21;border-radius:10px;padding:10px 14px}
+.pick{display:flex;gap:10px;align-items:flex-start;font-weight:400}.pick b{display:block}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(30,24,10,.55);overflow:auto;padding:24px 14px}
+.box{background:var(--card);border-radius:18px;max-width:760px;margin:auto;padding:24px;display:grid;gap:16px}
+.login{max-width:410px;margin:12vh auto;display:grid;gap:14px;text-align:center}.login .mark{margin:auto;background:var(--green)}
+.side .who{font-size:13px;color:#cdbf9e;padding:12px 14px 4px;margin-top:auto;border-top:1px solid rgba(217,168,63,.3);overflow-wrap:anywhere}
+.side .site{margin-top:0}
+.side button{border:1px solid rgba(217,168,63,.5);background:none;color:#ddd0ae;border-radius:10px;min-height:44px;cursor:pointer}
+.chart{height:220px}
+@media(max-width:1180px){.split{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
+@media(max-width:820px){.side .who{display:none}.side button{flex:none;padding:0 14px}}
+@media(max-width:640px){
+.ord thead{display:none}.ord tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 6px;border-bottom:1px solid var(--line)}.ord tr.sel{background:#fbf1da}.ord td{border:0;padding:0!important;white-space:normal!important}
+.ord td:nth-child(1){order:1}.ord td:nth-child(5){order:2;align-self:center;font-weight:700}.ord td:nth-child(3){order:3}.ord td:nth-child(6){order:4;text-align:right}.ord td:nth-child(4){order:5}.ord td:nth-child(2){order:6;text-align:right}
+.gift{grid-template-columns:1fr}.gift .pic{aspect-ratio:4/3}
+.edit thead{display:none}.edit tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}.edit td{border:0;padding:0}.edit td.wide{grid-column:1/-1}.edit td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}.edit input:not([type=checkbox]){width:100%!important}}
+@media print{*{animation:none!important;transition:none!important}.demo,.side,.top,.kpis,.tabs,.tools,.list,.np,.toast{display:none!important}.app,.split{display:block}.panel{border:0;padding:0}body{background:#fff}main{padding:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo">後台示意畫面，訂單、客人與金額皆為虛構範例，變更只存在這台裝置的瀏覽器。<button type="button" id="reset">還原示意資料</button></div>
-<div class="app">
-  <nav class="side" aria-label="後台選單">
-    <div class="logo"><span class="mark">春</span><div><b>春の麥方</b><span>後台管理</span></div></div>
-    <a href="#dashboard">營運總覽</a>
-    <a href="#orders">訂單管理<span class="badge" id="bOrders" hidden></span></a>
-    <a href="#inquiries">企業詢價<span class="badge" id="bInq" hidden></span></a>
-    <a href="#products">商品管理</a>
-    <a href="#settings">網站設定</a>
-    <a class="site" href="index.html">前往官網</a>
-  </nav>
-  <main id="main"></main>
-</div>
+<div class="demo">後台示意畫面，訂單、客人與金額皆為虛構範例，變更只存在這台裝置的瀏覽器，請勿輸入真實客人資料或金鑰。<button type="button" id="reset">還原示意資料</button></div>
+<div id="root"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="shared.js?v=2"></script>
-<script>
-var money = HARU.money, esc = HARU.esc, $ = function (id) { return document.getElementById(id); };
-var ORDER_ST = ["待處理", "備貨中", "已出貨", "已完成"], INQ_ST = ["新詢價", "已聯繫", "已報價", "已成交"];
-var DAY = 864e5, filter = "全部", query = "";
-function midnight(offset) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - offset); return d.getTime(); }
-
-/* 固定亂數種子：每次開啟的示意資料都一樣，日期則跟著今天走 */
-var seed = 20260;
-function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-function pickOf(a) { return a[Math.floor(rnd() * a.length)]; }
-var SAMPLE_ORDERS = (function () {
-  var names = ["林小姐", "陳先生", "黃小姐", "張先生", "李小姐", "王先生", "吳小姐", "劉先生", "蔡小姐", "許先生", "鄭小姐", "郭先生"];
-  var base = { original: 480, plum: 550, oolong: 550 }, list = [], no = 1000;
-  for (var d = 13; d >= 0; d--) {
-    var n = 2 + Math.floor(rnd() * 4);
-    for (var i = 0; i < n; i++) {
-      var ids = ["plum", "original", "oolong"].filter(function (id) { return rnd() < (id === "plum" ? .8 : .45); });
-      if (!ids.length) ids = ["plum"];
-      var at = midnight(d) + (9 + rnd() * 11) * 36e5;
-      if (at > Date.now()) at = midnight(0) + rnd() * (Date.now() - midnight(0));
-      list.push({
-        id: "H" + (++no), at: at, name: pickOf(names), phone: "09" + (10 + Math.floor(rnd() * 89)) + "-555-" + String(Math.floor(rnd() * 1000)).padStart(3, "0"),
-        ship: rnd() < .75 ? "宅配" : "門市自取",
-        items: ids.map(function (id) { return { id: id, qty: 1 + Math.floor(rnd() * 4), price: base[id] }; }),
-        status: d > 4 ? "已完成" : d > 2 ? "已出貨" : d > 0 ? pickOf(["備貨中", "已出貨"]) : "待處理"
-      });
-    }
-  }
-  return list.reverse();
-})();
-var SAMPLE_INQ = [
-  { id: "Q1003", at: midnight(1) + 36e5 * 14, company: "範例科技有限公司", name: "周小姐", phone: "0912-555-018", product: "plum", qty: 60, price: 550, note: "年節員工禮，需分送兩個地址", status: "新詢價" },
-  { id: "Q1002", at: midnight(3) + 36e5 * 11, company: "示意設計工作室", name: "何先生", phone: "0928-555-106", product: "oolong", qty: 20, price: 550, note: "客戶答謝禮，附賀卡", status: "已聯繫" },
-  { id: "Q1001", at: midnight(8) + 36e5 * 16, company: "樣本貿易股份有限公司", name: "趙小姐", phone: "0935-555-077", product: "original", qty: 100, price: 480, note: "", status: "已報價" }
-];
-function withStatus(list) { var s = HARU.read("status", {}); return list.map(function (o) { return Object.assign({}, o, s[o.id] ? { status: s[o.id] } : {}); }); }
-function orders() { return withStatus(HARU.read("orders", []).concat(SAMPLE_ORDERS)).sort(function (a, b) { return b.at - a.at; }); }
-function inquiries() { return withStatus(HARU.read("inquiries", []).concat(SAMPLE_INQ)); }
-function total(o) { return o.items.reduce(function (t, i) { return t + i.qty * i.price; }, 0); }
-function pname(id) { var p = HARU.products().filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }
-function when(t) { var d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
-function sum(a, f) { return a.reduce(function (t, x) { return t + f(x); }, 0); }
-function statusBox(o, all) {
-  return '<select class="st s' + Math.max(0, all.indexOf(o.status)) + '" data-status="' + esc(o.id) + '" aria-label="' + esc(o.id) + ' 狀態">' + all.map(function (s) { return "<option" + (s === o.status ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select>";
-}
-function head(t, p) { return '<div class="top"><div><h1>' + t + "</h1><p>" + p + "</p></div></div>"; }
-function orderTable(list) {
-  if (!list.length) return '<p class="empty">沒有符合條件的訂單，換個關鍵字或狀態試試。</p>';
-  return '<table class="stack"><thead><tr><th>訂單</th><th class="r">商品金額</th><th>客人</th><th>內容</th><th>狀態</th></tr></thead><tbody>' + list.map(function (o) {
-    return "<tr><td><b>" + esc(o.id) + "</b>" + (o.fromSite ? '<span class="new">官網試下單</span>' : "") + "<small>" + when(o.at) + '</small></td><td class="r"><b>' + money(total(o)) + '</b></td><td class="wide nw">' + esc(o.name) + "<small>" + esc(o.phone) + "・" + esc(o.ship) + '</small></td><td class="wide">' + o.items.map(function (i) { return '<span class="nw">' + esc(pname(i.id)) + " × " + Number(i.qty) + "</span>"; }).join("、") + '</td><td class="wide">' + statusBox(o, ORDER_ST) + "</td></tr>";
-  }).join("") + "</tbody></table>";
-}
-var VIEWS = {
-  dashboard: function () {
-    var all = orders(), days = [];
-    for (var i = 13; i >= 0; i--) {
-      var a = midnight(i), b = midnight(i - 1), os = all.filter(function (o) { return o.at >= a && o.at < b; }), d = new Date(a);
-      days.push({ label: (d.getMonth() + 1) + "/" + d.getDate(), n: os.length, v: sum(os, total) });
-    }
-    var today = days[13], max = Math.max(4000, Math.ceil(Math.max.apply(null, days.map(function (d) { return d.v; })) / 4000) * 4000);
-    var sum14 = sum(days, function (d) { return d.v; }), n14 = sum(days, function (d) { return d.n; });
-    var sold = HARU.products().map(function (p) { return { name: p.name, q: sum(all, function (o) { return sum(o.items, function (i) { return i.id === p.id ? i.qty : 0; }); }) }; }).sort(function (a, b) { return b.q - a.q; });
-    var wait = all.filter(function (o) { return o.status === "待處理"; }), inq = inquiries().filter(function (q) { return q.status === "新詢價"; });
-    function kpi(t, v, s) { return '<div class="panel">' + t + '<div class="num">' + v + "</div><small>" + s + "</small></div>"; }
-    var now = new Date();
-    return head("營運總覽", now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日，今天的店況一眼看完")
-      + '<div class="kpis">' + kpi("今日營業額", money(today.v), today.n + " 筆訂單") + kpi("待處理訂單", wait.length + " 筆", "需要確認備貨") + kpi("新企業詢價", inq.length + " 件", "等待專人聯繫") + kpi("近 14 天營業額", money(sum14), n14 + " 筆，平均 " + money(n14 ? Math.round(sum14 / n14) : 0)) + "</div>"
-      + '<div class="two"><section class="panel"><h2>近 14 天每日營業額</h2><div class="chart" id="chart"><span class="cap" style="top:0">' + money(max) + '</span><span class="cap" style="top:50%">' + money(max / 2) + "</span>"
-      + days.map(function (d, i) { return '<button type="button" data-tip="' + d.label + "　" + money(d.v) + "・" + d.n + ' 筆" aria-label="' + d.label + " " + money(d.v) + '"><i style="height:' + d.v / max * 100 + "%;animation-delay:" + i * 30 + 'ms"></i></button>'; }).join("") + '<div class="tip" hidden></div></div><div class="xl" aria-hidden="true">' + days.map(function (d) { return "<span>" + d.label + "</span>"; }).join("") + "</div>"
-      + "<details><summary>看表格數字</summary><table><tr><th>日期</th><th class=r>訂單</th><th class=r>營業額</th></tr>" + days.map(function (d) { return "<tr><td>" + d.label + "</td><td class=r>" + d.n + "</td><td class=r>" + money(d.v) + "</td></tr>"; }).join("") + "</table></details></section>"
-      + '<section class="panel"><div class="phead"><h2>口味銷售（盒）</h2></div>' + sold.map(function (s) { return '<div class="hb"><div><b>' + esc(s.name) + "</b><span>" + s.q + ' 盒</span></div><i style="width:' + s.q / Math.max(1, sold[0].q) * 100 + '%"></i></div>'; }).join("") + "</section></div>"
-      + '<section class="panel"><div class="phead"><h2>最新訂單</h2><a href="#orders">查看全部訂單</a></div>' + orderTable(all.slice(0, 5)) + "</section>";
-  },
-  orders: function () {
-    var all = orders();
-    var list = all.filter(function (o) { return (filter === "全部" || o.status === filter) && (!query || (o.id + o.name + o.phone + o.items.map(function (i) { return pname(i.id); }).join("")).toLowerCase().indexOf(query.toLowerCase()) >= 0); });
-    return head("訂單管理", "直接在列表切換狀態，備貨、出貨進度清清楚楚")
-      + '<div class="tools"><div class="tabs">' + ["全部"].concat(ORDER_ST).map(function (s) { var n = s === "全部" ? all.length : all.filter(function (o) { return o.status === s; }).length; return '<button type="button" data-filter="' + s + '" aria-pressed="' + (s === filter) + '"' + (s === filter ? ' class="on"' : "") + ">" + s + " " + n + "</button>"; }).join("") + '</div><input id="q" type="search" placeholder="搜尋訂單、客人、電話或口味" aria-label="搜尋訂單" value="' + esc(query) + '"></div><section class="panel" id="list">' + orderTable(list) + "</section>";
-  },
-  inquiries: function () {
-    return head("企業詢價", "官網企業訂購表單送出後會出現在這裡")
-      + '<section class="panel"><table class="stack"><thead><tr><th>公司</th><th class="r">預估金額</th><th>需求</th><th>備註</th><th>狀態</th></tr></thead><tbody>' + inquiries().map(function (q) {
-        return "<tr><td><b>" + esc(q.company) + "</b>" + (q.fromSite ? '<span class="new">官網送出</span>' : "") + "<small>" + esc(q.name) + "・" + esc(q.phone) + "</small><small>" + when(q.at) + '</small></td><td class="r"><b>' + money(q.qty * q.price) + '</b></td><td class="wide">' + esc(pname(q.product)) + " × " + Number(q.qty) + " 盒" + (q.date ? "<small>希望 " + esc(q.date) + " 到貨</small>" : "") + '</td><td class="wide">' + (q.note ? esc(q.note) : '<span style="color:var(--muted)">無備註</span>') + '</td><td class="wide">' + statusBox(q, INQ_ST) + "</td></tr>";
-      }).join("") + "</tbody></table></section>";
-  },
-  products: function () {
-    return head("商品管理", "改價格或下架，儲存後重新整理官網就會更新")
-      + '<div class="cards">' + HARU.products().map(function (p) {
-        return '<form class="panel pc' + (p.on ? "" : " off") + '" data-product="' + p.id + '"><img src="' + p.img + '" alt="' + p.alt + '"><div><h2>' + esc(p.name) + '</h2><label>售價（NT$／10 入）<input name="price" type="number" min="1" max="99999" step="1" required value="' + Number(p.price) + '"></label><label>商品介紹<textarea name="desc" rows="4" required>' + esc(p.desc) + '</textarea></label><label class="sw">在官網上架<input name="on" type="checkbox"' + (p.on ? " checked" : "") + '></label><button class="btn">儲存</button></div></form>';
-      }).join("") + "</div>";
-  },
-  settings: function () {
-    var s = HARU.settings();
-    return head("網站設定", "免運門檻與公告，不用找工程師也能自己改")
-      + '<form class="panel form" id="setForm"><label>免運門檻（NT$）<input name="freeShip" type="number" min="1" max="999999" step="1" required value="' + Number(s.freeShip) + '"><p class="hint">官網首頁、購物車與常見問題會一起更新。</p></label><label>官網頂部公告<input name="notice" maxlength="60" placeholder="例：春節訂單 1/20 截止，請提早預訂" value="' + esc(s.notice) + '"><p class="hint">留空就不顯示公告列。</p></label><div><button class="btn">儲存設定</button></div></form>';
-  }
-};
-function route() { var v = location.hash.slice(1); return VIEWS[v] ? v : "dashboard"; }
-function badges() {
-  [["bOrders", orders(), "待處理"], ["bInq", inquiries(), "新詢價"]].forEach(function (b) { var n = b[1].filter(function (o) { return o.status === b[2]; }).length; $(b[0]).textContent = n; $(b[0]).hidden = !n; });
-}
-function render(still) {
-  var v = route();
-  $("main").innerHTML = "<div" + (still ? "" : ' class="view"') + ">" + VIEWS[v]() + "</div>";
-  document.querySelectorAll(".side a").forEach(function (a) { var on = a.getAttribute("href") === "#" + v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  badges();
-  var cur = document.querySelector(".side a.on"), bar = cur.parentElement;
-  bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2;
-}
-var timer;
-function toast(m) { $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(timer); timer = setTimeout(function () { $("toast").classList.remove("show"); }, 2200); }
-addEventListener("hashchange", function () { render(); scrollTo(0, 0); });
-addEventListener("storage", function (e) { if (e.key && e.key.indexOf(HARU.PREFIX) === 0 && /^(dashboard|orders|inquiries)$/.test(route())) render(true); });
-$("main").addEventListener("change", function (e) {
-  var id = e.target.dataset.status; if (!id) return;
-  var s = HARU.read("status", {}); s[id] = e.target.value; HARU.write("status", s);
-  toast(id + " 已改為「" + e.target.value + "」"); render(true);
-});
-$("main").addEventListener("click", function (e) { var b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; render(true); } });
-$("main").addEventListener("input", function (e) {
-  if (e.target.id !== "q" || e.isComposing) return; /* 注音選字中先不搜尋 */
-  search(e.target);
-});
-$("main").addEventListener("compositionend", function (e) { if (e.target.id === "q") search(e.target); });
-function search(el) { query = el.value.trim(); var box = document.createElement("div"); box.innerHTML = VIEWS.orders(); $("list").innerHTML = box.querySelector("#list").innerHTML; }
-$("main").addEventListener("submit", function (e) {
-  e.preventDefault(); var f = e.target;
-  if (f.dataset.product) {
-    var p = HARU.read("products", {}); p[f.dataset.product] = { price: Math.round(+f.price.value), desc: f.desc.value.trim(), on: f.on.checked }; HARU.write("products", p);
-    f.classList.toggle("off", !f.on.checked); toast("已儲存，官網重新整理後生效");
-  } else { HARU.write("settings", { freeShip: Math.round(+f.freeShip.value), notice: f.notice.value.trim() }); toast("設定已儲存，官網重新整理後生效"); }
-});
-function tip(e, on) {
-  var b = e.target.closest("[data-tip]"), c = $("chart"); if (!b || !c) return;
-  var t = c.querySelector(".tip"); t.hidden = !on; if (!on) return;
-  t.textContent = b.dataset.tip; var half = t.offsetWidth / 2;
-  t.style.left = Math.max(half, Math.min(c.clientWidth - half, b.offsetLeft + b.offsetWidth / 2)) + "px";
-}
-["mouseover", "focusin"].forEach(function (n) { $("main").addEventListener(n, function (e) { tip(e, true); }); });
-["mouseout", "focusout"].forEach(function (n) { $("main").addEventListener(n, function (e) { tip(e, false); }); });
-$("reset").addEventListener("click", function () { HARU.reset(); filter = "全部"; query = ""; render(); toast("已還原成示意資料"); });
-render();
-</script>
+<script src="shared.js?v=3"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>
